@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#0b0714">
+  <title>Administración de la rifa — Los Pomelos</title>
+  <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="print.css?v=20261224-8">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">← Los Pomelos</a>
+    <span>Administración · Gran Rifa Verano 2027</span>
+  </header>
+  <main class="page">
+    <section id="login-panel" class="panel login-panel" hidden>
+      <p class="eyebrow">Acceso restringido</p>
+      <h1>Ingresar a la rifa</h1>
+      <p>La administración ve todas las ventas; cada vendedor ve solo las asignadas a su cuenta.</p>
+      <form id="login-form">
+        <label>Tipo de cuenta
+          <select id="login-role" name="role">
+            <option value="admin">Administración</option>
+            <option value="seller">Vendedor/a</option>
+          </select>
+        </label>
+        <label id="login-seller-field" hidden>Vendedor/a
+          <select id="login-seller" name="sellerId"></select>
+        </label>
+        <label>Contraseña
+          <input name="password" type="password" autocomplete="current-password" required minlength="12">
+        </label>
+        <button class="button" type="submit">Ingresar</button>
+      </form>
+    </section>
+
+    <section id="dashboard" hidden>
+      <div class="dashboard-head">
+        <div>
+          <p class="eyebrow">Panel de control</p>
+          <h1 id="dashboard-title">Ventas de la rifa</h1>
+          <p id="dashboard-description" class="muted">Reservado: pago a verificar · Pagado: transferencia verificada · Vendido: pago en efectivo.</p>
+        </div>
+        <button id="logout-button" class="button secondary" type="button">Cerrar sesión</button>
+      </div>
+      <div id="metrics" class="metrics" aria-live="polite"></div>
+      <section id="seller-management" class="panel seller-management" hidden>
+        <div>
+          <h2>Vendedores</h2>
+          <p class="muted">Creá una cuenta por persona. Compartí la contraseña inicial directamente y por un canal privado.</p>
+        </div>
+        <form id="seller-form" class="seller-form">
+          <label>Nombre del vendedor/a<input name="name" maxlength="100" required></label>
+          <label>WhatsApp con código de país<input name="phone" type="tel" inputmode="tel" placeholder="Ej. 5493884963424" required></label>
+          <label>Contraseña inicial (12 caracteres mínimo)<input name="password" type="password" minlength="12" autocomplete="new-password" required></label>
+          <button class="button" type="submit">Crear vendedor</button>
+        </form>
+        <p id="seller-message" class="message" role="status" aria-live="polite"></p>
+        <div id="seller-list" class="seller-list"></div>
+      </section>
+      <section id="allocations-panel" class="panel allocations-panel" hidden>
+        <div>
+          <h2>Rangos para venta presencial</h2>
+          <p class="muted">Los números asignados quedan bloqueados para la compra online. El vendedor puede registrar sus ventas desde su cuenta.</p>
+        </div>
+        <div class="flyer-packet-tools">
+          <h3>Paquete completo · 25 planillas</h3>
+          <p class="muted">20 números aleatorios por planilla. Asigna los 500 números a un vendedor y los bloquea para reservas online.</p>
+          <form id="flyer-packet-form" class="flyer-packet-form">
+            <label>Vendedor/a
+              <select id="flyer-packet-seller" required></select>
+            </label>
+            <button class="button secondary" type="submit">Revisar disponibilidad</button>
+          </form>
+          <div id="flyer-packet-preview" class="allocation-preview" hidden>
+            <p id="flyer-packet-preview-summary"></p>
+            <button id="flyer-packet-confirm" class="button" type="button" disabled>Asignar los 500 y preparar planillas</button>
+          </div>
+          <p id="flyer-packet-message" class="message" role="status" aria-live="polite"></p>
+        </div>
+        <form id="allocation-form" class="allocation-form">
+          <label>Vendedor/a
+            <select id="allocation-seller" required></select>
+          </label>
+          <label>Desde
+            <input id="allocation-start" type="number" min="1" max="500" placeholder="001" required>
+          </label>
+          <label>Hasta
+            <input id="allocation-end" type="number" min="1" max="500" placeholder="050" required>
+          </label>
+          <button class="button secondary" type="submit">Revisar disponibilidad</button>
+        </form>
+        <div id="allocation-preview" class="allocation-preview" hidden>
+          <p id="allocation-preview-summary"></p>
+          <button id="allocation-confirm" class="button" type="button">Asignar números disponibles</button>
+        </div>
+        <p id="allocation-message" class="message" role="status" aria-live="polite"></p>
+        <div id="allocation-list" class="allocation-list"></div>
+      </section>
+      <section id="conflicts-panel" class="panel conflicts-panel" hidden>
+        <h2>Pedidos con números ya reservados</h2>
+        <p>La reserva registrada primero conserva el número. Contactá a quien hizo el pedido posterior para ofrecerle alternativas.</p>
+        <ul id="conflict-list"></ul>
+      </section>
+      <section id="admin-controls" class="panel controls">
+        <p class="muted table-help"><b>Asignado</b> bloquea el número para venta presencial. Para marcar <b>Pagado</b>, guardá la referencia del comprobante verificado. Para una venta en efectivo, asigná el vendedor. Solo administración confirma transferencias y devuelve números asignados a disponibles.</p>
+        <label>Buscar por número, nombre o teléfono
+          <input id="search" type="search" placeholder="Ej. 025 o apellido">
+        </label>
+        <label>Estado
+          <select id="status-filter">
+            <option value="">Todos los estados</option>
+            <option>Disponible</option><option>Asignado</option><option>Reservado</option><option>Vendido</option><option>Pagado</option>
+          </select>
+        </label>
+        <button id="export-button" class="button secondary" type="button">Descargar CSV</button>
+      </section>
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+      <p id="print-status" class="message" role="status" aria-live="polite"></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>N.º</th><th>Estado</th><th>Nombre</th><th>Apellido</th><th>Teléfono</th>
+            <th>Fecha de venta</th><th>Comprobante</th><th id="seller-column">Vendedor</th><th>Observaciones</th><th>Acción</th>
+          </tr></thead>
+          <tbody id="ticket-rows"></tbody>
+        </table>
+      </div>
+      <p id="row-count" class="muted row-count"></p>
+    </section>
+  </main>
+  <main id="available-print-sheet" class="print-sheet" hidden aria-label="Planillas imprimibles">
+    <div id="print-pages" class="print-pages"></div>
+    <button id="close-print-sheet" class="print-close" type="button">Volver a la página</button>
+  </main>
+  <script src="admin.js" defer></script>
+  <script src="print.js?v=20261224-8" defer></script>
+</body>
+</html>

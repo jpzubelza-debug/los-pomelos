@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: los-pomelos-rifa
+    runtime: python
+    plan: starter
+    buildCommand: echo "No hay dependencias externas."
+    startCommand: python server.py
+    healthCheckPath: /healthz
+    disk:
+      name: rifa-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: RIFA_DATA_DIR
+        value: /var/data
+      - key: RIFA_ADMIN_PASSWORD
+        generateValue: true

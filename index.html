@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparsa Los Pomelos — Humahuaca</title>
+<meta name="description" content="Comparsa familiar Los Pomelos, de Humahuaca, Jujuy. Diez años de carnaval, banderas, familia y amigos.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo-black@5.0.16/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.17/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.17/600.css">
+<style>
+:root{
+  --night:#0b0714;
+  --night-2:#150d24;
+  --ink:#f6f1ff;
+  --muted:#b6a8cf;
+  --yellow:#ffc400;
+  --red:#ef1b32;
+  --green:#19d85f;
+  --blue:#2f6bff;
+  --magenta:#ff2fb8;
+  --line:rgba(255,255,255,.12);
+  --display:"Archivo Black","Arial Black",system-ui,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--night);color:var(--ink);font-family:var(--body);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+
+/* ---------- nav ---------- */
+nav{
+  position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);
+  background:rgba(11,7,20,.72);border-bottom:1px solid var(--line);
+}
+nav .wrap{display:flex;align-items:center;gap:28px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);
+  font-size:15px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;flex-shrink:0}
+.brand .dot{width:14px;height:14px;border-radius:50%;background:var(--yellow);
+  box-shadow:0 0 0 3px rgba(255,196,0,.22)}
+.navlinks{margin-left:auto;display:flex;gap:26px;min-width:0}
+.navlinks a{text-decoration:none;font-size:14px;color:var(--muted);transition:color .2s;white-space:nowrap}
+.navlinks a:hover{color:var(--yellow)}
+@media(max-width:720px){nav .wrap{gap:16px}.navlinks{gap:16px}.navlinks a{font-size:12.5px}}
+@media(max-width:520px){
+  nav .wrap{gap:8px}
+  .brand{font-size:11.5px;gap:6px}
+  .navlinks{flex:1;gap:8px;overflow-x:auto;scrollbar-width:none}
+  .navlinks a{font-size:11.5px}
+  .navlinks::-webkit-scrollbar{display:none}
+}
+
+/* ---------- hero ---------- */
+header{position:relative;overflow:hidden;padding:clamp(40px,7vw,86px) 0 clamp(56px,8vw,104px)}
+header::before{content:"";position:absolute;inset:0;z-index:0;
+  background:url("img/bg-carnaval.jpg") center 34%/cover no-repeat;
+  opacity:.72;filter:saturate(1.12) contrast(1.05)}
+header::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    linear-gradient(90deg,rgba(11,7,20,.88) 0%,rgba(11,7,20,.62) 34%,rgba(11,7,20,.1) 58%,rgba(11,7,20,0) 72%),
+    radial-gradient(75% 65% at 50% 45%,rgba(11,7,20,.1),rgba(11,7,20,.8) 100%),
+    linear-gradient(180deg,rgba(11,7,20,.68) 0%,rgba(11,7,20,.2) 40%,rgba(11,7,20,.94) 100%)}
+.glow{position:absolute;z-index:1;border-radius:50%;filter:blur(90px);opacity:.3;pointer-events:none}
+.g1{width:520px;height:520px;background:var(--magenta);top:-160px;left:-120px}
+.g2{width:560px;height:560px;background:var(--blue);top:-80px;right:-180px;opacity:.26}
+.g3{width:420px;height:420px;background:var(--green);bottom:-220px;left:38%;opacity:.18}
+header .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;
+  gap:clamp(20px,4vw,56px);align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--yellow);border:1px solid rgba(255,196,0,.35);
+  padding:7px 14px;border-radius:999px;background:rgba(255,196,0,.07)}
+.logo-script{width:min(460px,88%);margin:22px 0 6px;
+  filter:drop-shadow(0 10px 26px rgba(239,27,50,.45))}
+h1.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.lede{font-size:clamp(16px,1.5vw,19px);line-height:1.65;color:#ddd3f0;max-width:46ch;margin:14px 0 0}
+.stats{display:flex;gap:30px;margin-top:30px;flex-wrap:wrap}
+.stat b{display:block;font-family:var(--display);font-size:clamp(26px,3.4vw,38px);line-height:1}
+.stat span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.s1 b{color:var(--yellow)} .s2 b{color:var(--green)} .s3 b{color:var(--magenta)}
+.cta{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;font-weight:600;font-size:14.5px;
+  padding:13px 24px;border-radius:999px;transition:transform .18s,box-shadow .18s}
+.btn-y{background:var(--yellow);color:#20170a;box-shadow:0 10px 26px rgba(255,196,0,.28)}
+.btn-o{border:1px solid var(--line);color:var(--ink)}
+.btn:hover{transform:translateY(-2px)}
+.hero-art{position:relative}
+.hero-art>img:not(.hero-symbol){width:100%;filter:drop-shadow(0 26px 46px rgba(0,0,0,.55));
+  animation:bob 5.5s ease-in-out infinite}
+.hero-art .hero-symbol{position:absolute;right:2%;bottom:3%;z-index:2;width:clamp(68px,9vw,100px);
+  aspect-ratio:1;object-fit:contain;padding:5px;border:1px solid rgba(255,196,0,.7);
+  border-radius:18px;background:rgba(21,13,36,.88);box-shadow:0 12px 34px rgba(0,0,0,.42);
+  filter:drop-shadow(0 0 16px rgba(255,196,0,.25));animation:none}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.ring{position:absolute;inset:6% 4% auto;aspect-ratio:1;border-radius:50%;
+  border:1px dashed rgba(255,255,255,.16);z-index:-1}
+@media(max-width:860px){
+  header .wrap{grid-template-columns:1fr}
+  .hero-art{order:-1;max-width:330px;margin-inline:auto}
+}
+
+/* ---------- confetti strip ---------- */
+.strip{display:flex;height:9px}
+.strip i{flex:1}
+.strip i:nth-child(1){background:var(--red)}
+.strip i:nth-child(2){background:var(--yellow)}
+.strip i:nth-child(3){background:var(--green)}
+.strip i:nth-child(4){background:var(--blue)}
+.strip i:nth-child(5){background:var(--magenta)}
+
+/* ---------- sections ---------- */
+section{padding:clamp(56px,8vw,104px) 0}
+.sec-head{max-width:62ch;margin-bottom:clamp(28px,4vw,48px)}
+.kicker{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--magenta);margin:0 0 12px}
+h2{font-family:var(--display);font-size:clamp(28px,4.4vw,48px);line-height:1.06;margin:0 0 16px;
+  letter-spacing:-.01em}
+h2 em{font-style:normal;color:var(--yellow)}
+.sec-head p{color:var(--muted);font-size:clamp(15px,1.4vw,17px);line-height:1.7;margin:0}
+
+#historia{background:
+  radial-gradient(900px 420px at 15% 0%,rgba(47,107,255,.18),transparent 70%),
+  var(--night-2)}
+.hist{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,56px);align-items:start}
+.hist p{line-height:1.8;color:#e0d8f2;font-size:16.5px;margin:0 0 18px}
+.hist p strong{color:var(--yellow);font-weight:600}
+.pull{border-left:3px solid var(--green);padding:4px 0 4px 20px;margin:28px 0 0;
+  font-family:var(--display);font-size:clamp(17px,1.9vw,22px);line-height:1.4}
+.hist-card{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:20px;
+  padding:26px;position:sticky;top:88px}
+.hist-card img{border-radius:12px;background:#fff;padding:14px;margin-bottom:18px}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.facts li{display:flex;gap:12px;font-size:14.5px;color:#ddd3f0;line-height:1.5}
+.facts span{color:var(--yellow);font-size:16px;line-height:1.3}
+@media(max-width:860px){.hist{grid-template-columns:1fr}.hist-card{position:static}}
+
+/* ---------- timeline ---------- */
+.years{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:8px}
+.year{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:rgba(255,255,255,.03);
+  transition:transform .25s,border-color .25s}
+.year:hover{transform:translateY(-5px);border-color:rgba(255,196,0,.45)}
+.year .ph{background:#fff;padding:16px;aspect-ratio:3/2;display:grid;place-items:center}
+.year .ph img{max-height:100%;width:auto;object-fit:contain}
+.year .bd{padding:20px 22px 24px}
+.year h3{font-family:var(--display);font-size:30px;margin:0 0 8px;letter-spacing:-.02em}
+.y20 h3{color:var(--green)} .y21 h3{color:var(--blue)} .y22 h3{color:var(--magenta)}
+.year p{margin:0;font-size:14px;line-height:1.6;color:var(--muted)}
+.year .pad{display:block;margin-top:12px;font-size:12px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--yellow)}
+
+/* ---------- galeria ---------- */
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:26px}
+.filters button{font-family:var(--body);font-size:13.5px;font-weight:600;cursor:pointer;
+  padding:9px 18px;border-radius:999px;border:1px solid var(--line);
+  background:transparent;color:var(--muted);transition:.2s}
+.filters button:hover{color:var(--ink);border-color:rgba(255,255,255,.3)}
+.filters button[aria-pressed="true"]{background:var(--yellow);color:#20170a;border-color:var(--yellow)}
+.grid{columns:3;column-gap:16px}
+@media(max-width:880px){.grid{columns:2}}
+@media(max-width:520px){.grid{columns:1}}
+.card{break-inside:avoid;margin-bottom:16px;border-radius:16px;overflow:hidden;
+  background:#fff;border:1px solid var(--line);cursor:zoom-in;position:relative;
+  transition:transform .25s,box-shadow .25s;width:100%;padding:0;text-align:left;
+  color:inherit;font:inherit}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.45)}
+.card:focus-visible,.filters button:focus-visible,.lb button:focus-visible,
+.navlinks a:focus-visible,.brand:focus-visible,.btn:focus-visible{
+  outline:3px solid var(--yellow);outline-offset:3px}
+.card img{width:100%}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 11px;
+  background:linear-gradient(transparent,rgba(8,4,16,.88));
+  color:#fff;font-size:12.5px;letter-spacing:.04em;opacity:0;transition:opacity .25s}
+.card:hover .cap{opacity:1}
+.card.hide{display:none}
+
+/* ---------- integrantes ---------- */
+#familia{background:
+  radial-gradient(760px 420px at 85% 10%,rgba(255,47,184,.16),transparent 70%),
+  var(--night-2);position:relative;overflow:hidden}
+#familia::before{content:"";position:absolute;z-index:0;top:8%;right:2%;width:clamp(180px,26vw,340px);
+  aspect-ratio:1;background:url("img/simbolo-jujuy-diablo-hojas.jpg") center/contain no-repeat;
+  opacity:.08;mix-blend-mode:screen;mask-image:radial-gradient(ellipse,#000 30%,transparent 76%);
+  pointer-events:none}
+#familia .wrap{position:relative;z-index:1}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.person{border:1px solid var(--line);border-radius:20px;padding:26px 24px;
+  background:rgba(255,255,255,.04)}
+.badge{display:inline-block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  padding:5px 11px;border-radius:999px;margin-bottom:14px}
+.b-y{background:rgba(255,196,0,.14);color:var(--yellow)}
+.b-b{background:rgba(47,107,255,.18);color:#8fb0ff}
+.b-m{background:rgba(255,47,184,.14);color:#ff8fd9}
+.b-g{background:rgba(25,216,95,.14);color:#7bf0a8}
+.person h3{font-family:var(--display);font-size:19px;margin:0 0 6px;line-height:1.25}
+.person p{margin:0;font-size:14px;line-height:1.65;color:var(--muted)}
+.roles{margin-top:34px;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.role{border:1px dashed var(--line);border-radius:14px;padding:16px 18px}
+.role b{display:block;font-size:14.5px;margin-bottom:4px}
+.role span{font-size:13px;color:var(--muted)}
+
+/* ---------- footer ---------- */
+/* ---------- fotos de Humahuaca ---------- */
+#carnaval{position:relative;overflow:hidden}
+#carnaval::before{content:"";position:absolute;inset:0;z-index:0;
+  background:url("img/bg-diablos.jpg") center 62%/cover no-repeat;opacity:.55}
+#carnaval::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    linear-gradient(90deg,rgba(11,7,20,.9) 0%,rgba(11,7,20,.6) 36%,rgba(11,7,20,.05) 62%,rgba(11,7,20,0) 75%),
+    linear-gradient(180deg,rgba(11,7,20,.9) 0%,rgba(11,7,20,.45) 38%,rgba(11,7,20,.92) 100%)}
+#carnaval .wrap{position:relative;z-index:2}
+#carnaval .year{background:rgba(11,7,20,.55);backdrop-filter:blur(3px)}
+#historia{position:relative;overflow:hidden}
+#historia::before{content:"";position:absolute;inset:0;z-index:0;
+  background:url("img/bg-carnaval.jpg") center 12%/cover no-repeat;
+  opacity:.1;filter:grayscale(.3)}
+#historia::after{content:"";position:absolute;z-index:0;right:2%;bottom:2%;width:clamp(150px,22vw,290px);
+  aspect-ratio:1;background:url("img/simbolo-jujuy-acuarela.jpg") center/contain no-repeat;
+  opacity:.1;mix-blend-mode:screen;mask-image:radial-gradient(ellipse,#000 28%,transparent 76%);
+  pointer-events:none}
+#historia .wrap{position:relative;z-index:1}
+
+footer{position:relative;overflow:hidden;padding:54px 0 40px;border-top:1px solid var(--line);text-align:center}
+footer::before{content:"";position:absolute;inset:0;z-index:0;
+  background:url("img/bg-carnaval.jpg") center 18%/cover no-repeat;opacity:.14;filter:grayscale(.45)}
+footer::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(11,7,20,.75),rgba(11,7,20,.95))}
+footer .wrap{position:relative;z-index:2}
+footer .footer-watermark{position:absolute;z-index:0;right:0;bottom:-12px;width:clamp(100px,16vw,190px);
+  max-height:90%;object-fit:contain;opacity:.16;mix-blend-mode:screen;pointer-events:none}
+footer .wrap>*:not(.footer-watermark){position:relative;z-index:1}
+footer .mark{width:210px;margin:0 auto 22px}
+footer p{color:var(--muted);font-size:13.5px;line-height:1.7;margin:0 0 6px}
+footer .big{font-family:var(--display);font-size:clamp(20px,3vw,28px);color:var(--ink);margin-bottom:14px}
+
+/* ---------- lightbox ---------- */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(6,3,12,.94);
+  display:none;place-items:center;padding:24px}
+.lb.on{display:grid}
+.lb img{max-width:92vw;max-height:80vh;object-fit:contain;background:#fff;
+  border-radius:12px;padding:10px}
+.lb .lbcap{position:absolute;bottom:26px;left:0;right:0;text-align:center;
+  color:var(--muted);font-size:13.5px}
+.lb button{position:absolute;background:rgba(255,255,255,.1);border:1px solid var(--line);
+  color:#fff;width:46px;height:46px;border-radius:50%;cursor:pointer;font-size:20px;
+  display:grid;place-items:center;transition:.2s}
+.lb button:hover{background:var(--yellow);color:#20170a}
+.lb .x{top:22px;right:22px}
+.lb .pv{left:18px;top:50%;transform:translateY(-50%)}
+.lb .nx{right:18px;top:50%;transform:translateY(-50%)}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Navegación principal">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="dot"></span> Los Pomelos</a>
+    <div class="navlinks">
+      <a href="#historia">Historia</a>
+      <a href="#galeria">Banderas</a>
+      <a href="#familia">La familia</a>
+      <a href="#carnaval">Carnaval</a>
+      <a href="rifa.html">Rifa 2027</a>
+    </div>
+  </div>
+</nav>
+
+<header id="top">
+  <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">● Humahuaca · Jujuy · Argentina</span>
+      <h1 class="sr">Comparsa Los Pomelos</h1>
+      <img class="logo-script" src="img/logo-script.png" alt="Los Pomelos">
+      <p class="lede">Una comparsa <strong>familiar</strong> que hace diez años saca su bandera
+        al Carnaval Grande de Humahuaca. Los Zubelza, las familias que los rodean y los amigos
+        de siempre: un motivo para juntarse, bailar y pasarla bien.</p>
+      <div class="stats">
+        <div class="stat s1"><b>10</b><span>años de comparsa</span></div>
+        <div class="stat s2"><b>3</b><span>banderas en galería</span></div>
+        <div class="stat s3"><b>∞</b><span>familia y amigos</span></div>
+      </div>
+      <div class="cta">
+        <a class="btn btn-y" href="rifa.html">Compra tu rifa</a>
+        <a class="btn btn-o" href="#galeria">Ver las banderas</a>
+        <a class="btn btn-o" href="#historia">Nuestra historia</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="ring"></div>
+      <img src="img/hero-pomelo.png" alt="El pomelo, mascota de la comparsa, con gorra y zapatillas">
+      <img class="hero-symbol" src="img/simbolo-jujuy-color.jpg" alt="" aria-hidden="true">
+    </div>
+  </div>
+</header>
+
+<div class="strip"><i></i><i></i><i></i><i></i><i></i></div>
+
+<section id="historia">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Quiénes somos</p>
+      <h2>Diez años de <em>carnaval</em> en la Quebrada</h2>
+      <p>Lo que empezó como una juntada de familia hoy es una comparsa que crece año a año
+         y que ya tiene sus propias costumbres.</p>
+    </div>
+    <div class="hist">
+      <div>
+        <p>La <strong>Comparsa Los Pomelos</strong> es una comparsa familiar fundada hace diez años
+           en la localidad de <strong>Humahuaca</strong>, en la Quebrada jujeña. Alrededor de ella se
+           concentran la <strong>familia Zubelza</strong>, todas las familias que la rodean y los
+           amigos de siempre.</p>
+        <p>Todos los años festejamos en el <strong>Carnaval Grande de Humahuaca</strong>: el
+           desentierro del diablo, los días de baile, la bandera que se saca con orgullo y la
+           vuelta a casa con la cara llena de talco y papel picado.</p>
+        <p>Año a año la comparsa va creciendo y arraigando costumbres familiares. Como familia
+           unida, el carnaval es el motivo perfecto para <strong>reunirse y pasarla bien</strong>
+           entre familia y amigos.</p>
+        <p class="pull">“El carnaval se vive una vez al año,<br>pero la familia se junta todo el año para prepararlo.”</p>
+      </div>
+      <aside class="hist-card">
+        <img src="img/logo-carnaval.png" alt="Emblema de la comparsa con cuernos de carnaval">
+        <ul class="facts">
+          <li><span>◆</span><div><b>Fundación:</b> hace 10 años, en Humahuaca</div></li>
+          <li><span>◆</span><div><b>Carácter:</b> comparsa familiar y de amigos</div></li>
+          <li><span>◆</span><div><b>Fiesta:</b> Carnaval Grande de Humahuaca</div></li>
+          <li><span>◆</span><div><b>Mascota:</b> el pomelo, siempre con gorra y lentes</div></li>
+          <li><span>◆</span><div><b>Insignia:</b> la bandera, nueva cada año</div></li>
+        </ul>
+      </aside>
+    </div>
+
+    <div class="years" style="margin-top:clamp(36px,5vw,60px)">
+      <article class="year y20">
+        <div class="ph"><img src="img/2020-lado1-bubble.jpg" alt="Bandera 2020, lado 1"></div>
+        <div class="bd">
+          <h3>2020</h3>
+          <p>“Soy soltero… y hago lo que quiero.” El pomelo y la diablita, en fondos blanco,
+             azul y rosa. Del otro lado, el clásico “¿Qué dijiste!?”.</p>
+          <span class="pad">Padrino de bandera · Juan Pablo Zubelza “Petaka”</span>
+        </div>
+      </article>
+      <article class="year y21">
+        <div class="ph"><img src="img/2021-lado1.jpg" alt="Bandera 2021, lado 1"></div>
+        <div class="bd">
+          <h3>2021</h3>
+          <p>El pomelo se pone musculoso, con gorra roja y zapatillas. Año de remeras
+             con el logo en letra manuscrita y explosión de colores.</p>
+          <span class="pad">Padrino de bandera · Juan Pablo Zubelza “Petaka”</span>
+        </div>
+      </article>
+      <article class="year y22">
+        <div class="ph"><img src="img/2022-lado1.jpg" alt="Bandera 2022, lado 1"></div>
+        <div class="bd">
+          <h3>2022</h3>
+          <p>El carnaval con barbijo: el pomelo sale igual, con los cuernos del diablo
+             y el pulgar arriba. Nada frena la comparsa.</p>
+          <span class="pad">Padrinos de bandera · Coco y Petaka</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="strip"><i></i><i></i><i></i><i></i><i></i></div>
+
+<section id="galeria">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Galería</p>
+      <h2>Las <em>banderas</em>, año por año</h2>
+      <p>Cada bandera tiene dos lados y varias pruebas de color antes de llegar a la tela.
+         Acá están todas. Tocá cualquiera para verla en grande.</p>
+    </div>
+
+    <div class="filters" id="filters">
+      <button data-f="all" aria-pressed="true">Todas</button>
+      <button data-f="2020" aria-pressed="false">2020</button>
+      <button data-f="2021" aria-pressed="false">2021</button>
+      <button data-f="2022" aria-pressed="false">2022</button>
+      <button data-f="remera" aria-pressed="false">Remeras</button>
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<div class="strip"><i></i><i></i><i></i><i></i><i></i></div>
+
+<section id="familia">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Integrantes y padrinos</p>
+      <h2>La <em>familia</em> detrás de la bandera</h2>
+      <p>Una comparsa familiar se sostiene con muchas manos: los que cosen, los que arman,
+         los que cocinan y los que no fallan nunca a la juntada.</p>
+    </div>
+
+    <div class="people">
+      <div class="person">
+        <span class="badge b-y">Padrino de bandera 2020</span>
+        <h3>Juan Pablo Zubelza<br>“Petaka”</h3>
+        <p>Apadrinó la bandera del año de la diablita y el “Soy soltero… y hago lo que quiero”.</p>
+      </div>
+      <div class="person">
+        <span class="badge b-b">Padrino de bandera 2021</span>
+        <h3>Juan Pablo Zubelza<br>“Petaka”</h3>
+        <p>Repitió la responsabilidad en el año del pomelo musculoso y las remeras nuevas.</p>
+      </div>
+      <div class="person">
+        <span class="badge b-m">Padrinos de bandera 2022</span>
+        <h3>Coco y Petaka</h3>
+        <p>Dos padrinos para el carnaval del barbijo, el que se festejó igual, con cuidado.</p>
+      </div>
+      <div class="person">
+        <span class="badge b-g">El corazón</span>
+        <h3>Familia Zubelza<br>y allegados</h3>
+        <p>Las familias que rodean a la comparsa y los amigos de siempre: los que hacen
+           que cada año haya carnaval.</p>
+      </div>
+    </div>
+
+    <div class="roles">
+      <div class="role"><b>Los de la bandera</b><span>La arman, la cuidan y la sacan a la calle.</span></div>
+      <div class="role"><b>Los del ritmo</b><span>Bombos, copla y todo lo que suene.</span></div>
+      <div class="role"><b>Los de la cocina</b><span>Que nadie baile con la panza vacía.</span></div>
+      <div class="role"><b>Los más chicos</b><span>La comparsa que viene.</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="strip"><i></i><i></i><i></i><i></i><i></i></div>
+
+<section id="carnaval">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Carnaval Grande de Humahuaca</p>
+      <h2>Nos vemos en la <em>Quebrada</em></h2>
+      <p>El carnaval de Humahuaca arranca con el desentierro del diablo y termina con el
+         entierro, varios días después. Entre medio: comparsas, talco, albahaca, serpentina
+         y la bandera de Los Pomelos dando vueltas por el pueblo.</p>
+    </div>
+    <div class="years">
+      <article class="year"><div class="bd">
+        <h3 style="color:var(--yellow);font-size:22px">El desentierro</h3>
+        <p>Se desentierra al diablo y se larga la fiesta. La comparsa sale con todo lo preparado
+           durante el año.</p></div></article>
+      <article class="year"><div class="bd">
+        <h3 style="color:var(--green);font-size:22px">Los días de baile</h3>
+        <p>Días de comparsa, música y juntada. La bandera no para y la familia tampoco.</p></div></article>
+      <article class="year"><div class="bd">
+        <h3 style="color:var(--magenta);font-size:22px">El entierro</h3>
+        <p>Se entierra al diablo hasta el año que viene y ya se empieza a pensar la bandera
+           del próximo carnaval.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img class="footer-watermark" src="img/simbolo-jujuy-diablo-rojo.jpg" alt="" aria-hidden="true">
+    <img class="mark" src="img/logo-carnaval.png" alt="Comparsa Los Pomelos">
+    <p class="big">Comparsa Los Pomelos</p>
+    <p>Humahuaca · Quebrada de Humahuaca · Jujuy · Argentina</p>
+    <p>Familia Zubelza, familias amigas y todos los que se suman cada carnaval.</p>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Imagen ampliada" aria-hidden="true" tabindex="-1">
+  <button class="x" id="lbx" aria-label="Cerrar">✕</button>
+  <button class="pv" id="lbp" aria-label="Anterior">‹</button>
+  <button class="nx" id="lbn" aria-label="Siguiente">›</button>
+  <img id="lbi" src="" alt="">
+  <div class="lbcap" id="lbc"></div>
+</div>
+
+<script>
+const ITEMS=[
+ {f:"2022-lado1.jpg",y:"2022",t:"Bandera 2022 — Lado 1 · el pomelo con barbijo"},
+ {f:"2022-lado2.jpg",y:"2022",t:"Bandera 2022 — Lado 2 · padrinos Coco y Petaka"},
+ {f:"2021-lado1.jpg",y:"2021",t:"Bandera 2021 — Lado 1 · el pomelo musculoso"},
+ {f:"2021-lado2.jpg",y:"2021",t:"Bandera 2021 — Lado 2 · padrino Petaka"},
+ {f:"2021-remera-a.png",y:"remera",t:"Remera 2021 · logo manuscrito, fondo blanco"},
+ {f:"2021-remera-color.png",y:"remera",t:"Remera 2021 · explosión de colores"},
+ {f:"2021-remera-b.png",y:"remera",t:"Remera 2021 · versión con el logo abajo"},
+ {f:"2020-lado1-bubble.jpg",y:"2020",t:"Bandera 2020 — Lado 1 · “Soy soltero… y hago lo que quiero”"},
+ {f:"2020-lado1-azul.jpg",y:"2020",t:"Bandera 2020 — Lado 1 · prueba sobre fondo azul"},
+ {f:"2020-lado1-blanco.jpg",y:"2020",t:"Bandera 2020 — Lado 1 · versión blanca"},
+ {f:"2020-lado1-rev.jpg",y:"2020",t:"Bandera 2020 — Lado 1 · sin globo de diálogo"},
+ {f:"2020-lado1-lengua.jpg",y:"2020",t:"Bandera 2020 — Lado 1 · el pomelo sacando la lengua"},
+ {f:"2020-lado2-verde.jpg",y:"2020",t:"Bandera 2020 — Lado 2 · “¿Qué dijiste!?”"},
+ {f:"2020-lado2-rosa.jpg",y:"2020",t:"Bandera 2020 — Lado 2 · prueba sobre fondo rosa"},
+ {f:"logo-carnaval.png",y:"2022",t:"Emblema de la comparsa con cuernos de carnaval"}
+];
+const grid=document.getElementById('grid');
+ITEMS.forEach((it,i)=>{
+  const d=document.createElement('button');
+  d.type='button';d.className='card';d.dataset.y=it.y;d.dataset.i=i;
+  d.setAttribute('aria-label',`Ampliar: ${it.t}`);
+  const img=document.createElement('img');
+  img.loading='lazy';img.src='img/'+it.f;img.alt='';
+  const cap=document.createElement('span');
+  cap.className='cap';cap.textContent=it.t;
+  d.append(img,cap);
+  grid.appendChild(d);
+});
+document.getElementById('filters').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  document.querySelectorAll('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const f=b.dataset.f;
+  document.querySelectorAll('.card').forEach(c=>{
+    c.classList.toggle('hide', f!=='all' && c.dataset.y!==f);
+  });
+});
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=document.getElementById('lbc');
+let cur=0,previousFocus=null;
+function visible(){return [...document.querySelectorAll('.card:not(.hide)')];}
+function show(i){
+  const v=visible(); if(!v.length)return;
+  cur=(i+v.length)%v.length;
+  const it=ITEMS[+v[cur].dataset.i];
+  lbi.src='img/'+it.f; lbi.alt=it.t; lbc.textContent=it.t;
+  if(!lb.classList.contains('on')){
+    previousFocus=document.activeElement;
+    lb.classList.add('on');
+    lb.setAttribute('aria-hidden','false');
+    document.getElementById('lbx').focus();
+  }
+}
+grid.addEventListener('click',e=>{
+  const c=e.target.closest('.card'); if(!c)return;
+  show(visible().indexOf(c));
+});
+function closeLightbox(){
+  lb.classList.remove('on');
+  lb.setAttribute('aria-hidden','true');
+  if(previousFocus)previousFocus.focus();
+}
+document.getElementById('lbx').onclick=closeLightbox;
+document.getElementById('lbp').onclick=e=>{e.stopPropagation();show(cur-1)};
+document.getElementById('lbn').onclick=e=>{e.stopPropagation();show(cur+1)};
+lb.addEventListener('click',e=>{if(e.target===lb)closeLightbox()});
+document.addEventListener('keydown',e=>{
+  if(!lb.classList.contains('on'))return;
+  if(e.key==='Escape')closeLightbox();
+  if(e.key==='ArrowLeft')show(cur-1);
+  if(e.key==='ArrowRight')show(cur+1);
+  if(e.key==='Tab'){
+    const buttons=[...lb.querySelectorAll('button')];
+    if(e.shiftKey&&document.activeElement===buttons[0]){
+      e.preventDefault();buttons[buttons.length-1].focus();
+    }else if(!e.shiftKey&&document.activeElement===buttons[buttons.length-1]){
+      e.preventDefault();buttons[0].focus();
+    }
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Elegí tus números para la Gran Rifa Verano 2027 de la Agrupación Los Pomelos.">
+  <meta name="theme-color" content="#0b0714">
+  <title>Comprá tu rifa — Los Pomelos</title>
+  <link rel="stylesheet" href="rifa.css">
+  <link rel="stylesheet" href="print.css?v=20261224-8">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">← Los Pomelos</a>
+    <span class="campaign">Gran Rifa Verano 2027</span>
+  </header>
+
+  <main class="page">
+    <section class="intro">
+      <p class="eyebrow">Humahuaca · Jujuy</p>
+      <h1>Elegí tu <span>número</span></h1>
+      <p class="lead">Gran Rifa Verano 2027 · Agrupación Los Pomelos · 10 años de carnaval. Cada número cuesta <strong id="ticket-price">$4.000</strong>.</p>
+      <div class="facts">
+        <span>Sorteo en vivo por TikTok · <b id="draw-date">viernes 15/01/2027</b></span>
+        <span><b id="available-count">—</b> disponibles</span>
+        <span>11 premios</span>
+      </div>
+      <p class="funds-note">Lo recaudado se destina a los gastos de carnaval de Los Pomelos.</p>
+      <p class="funds-note">Consultas: <a href="https://wa.me/5493884963424">WhatsApp 3884 963 424</a></p>
+    </section>
+
+    <section class="prizes" aria-labelledby="prizes-title">
+      <h2 id="prizes-title">11 premios</h2>
+      <ol>
+        <li>Bicicleta mountain bike rodado 29, 21 velocidades</li>
+        <li>Reposera premium reclinable y reforzada</li>
+        <li>Conservadora de 34 a 45 litros</li>
+        <li>Súper combo asado: 4 kg de asado, 2 Coca-Cola de 3 L y bandeja de cerveza de 710 ml <strong>(mayores de edad)</strong></li>
+        <li>Parlante Bluetooth con luces y micrófono</li>
+        <li>Ventilador de pie de 20 pulgadas</li>
+        <li>Combo matero: Termolar, mate y bombilla</li>
+        <li>Licuadora</li>
+        <li>Pileta inflable chica, 1,50 a 1,80 m aprox.</li>
+        <li>Sombrilla de verano</li>
+        <li>Kit parrillero: tabla, cuchillo y tenedor</li>
+      </ol>
+      <p class="fineprint">El sorteo se realiza del 11.º al 1.º premio; la bicicleta se sortea al final. Cada número ganador se retira para evitar repeticiones.</p>
+    </section>
+
+    <section class="picker" aria-labelledby="numbers-title">
+      <div class="picker-head">
+        <div>
+          <h2 id="numbers-title">Números del 001 al 500</h2>
+          <p>Solo se muestran los números y su estado. Elegí tus números o buscá uno.</p>
+        </div>
+        <div class="picker-actions">
+          <label class="search">Buscar
+            <input id="number-search" type="search" inputmode="numeric" placeholder="Ej. 25" maxlength="3">
+          </label>
+          <button id="print-available" class="button print-button" type="button">
+            Exportar grilla completa · Guardar como PDF
+          </button>
+        </div>
+      </div>
+
+      <ul class="legend" aria-label="Estados de los números">
+        <li><i class="swatch available"></i>Disponible</li>
+        <li><i class="swatch allocated"></i>Asignado a venta presencial</li>
+        <li><i class="swatch reserved"></i>Reservado · pago a verificar</li>
+        <li><i class="swatch sold"></i>Vendido · efectivo</li>
+        <li><i class="swatch paid"></i>Pagado · transferencia verificada</li>
+      </ul>
+
+      <p id="load-status" class="notice" role="status" aria-live="polite">Cargando disponibilidad…</p>
+      <p id="print-status" class="notice" role="status" aria-live="polite"></p>
+      <div id="number-grid" class="number-grid" aria-label="Grilla de números de la rifa"></div>
+    </section>
+
+    <section class="checkout" aria-labelledby="checkout-title">
+      <div class="checkout-summary">
+        <p class="eyebrow">Tu selección</p>
+        <h2 id="checkout-title"><span id="selected-count">0</span> números</h2>
+        <p id="selected-list">Todavía no seleccionaste ningún número.</p>
+        <p class="total">Total <strong id="selected-total">$0</strong></p>
+      </div>
+      <form id="reservation-form">
+        <label>Vendedor/a
+          <select id="seller-select" name="sellerId" required>
+            <option value="">Cargando vendedores…</option>
+          </select>
+        </label>
+        <label>Nombre
+          <input name="name" autocomplete="given-name" maxlength="80" required>
+        </label>
+        <label>Apellido
+          <input name="surname" autocomplete="family-name" maxlength="80" required>
+        </label>
+        <label>Teléfono
+          <input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="Con característica" required>
+        </label>
+        <button id="reserve-button" class="button" type="submit" disabled>Reservar por WhatsApp</button>
+        <p class="fineprint">La reserva queda pendiente hasta coordinar por WhatsApp. El equipo actualizará el estado y confirmará el pago.</p>
+      </form>
+    </section>
+
+    <p id="result" class="result" role="status" aria-live="polite" hidden></p>
+    <p class="legal-note">Antes de iniciar la venta, la organización debe confirmar las autorizaciones aplicables en Jujuy y las condiciones de la transmisión por TikTok.</p>
+    <a class="back-link" href="index.html">Volver a la página de Los Pomelos</a>
+  </main>
+  <main id="available-print-sheet" class="print-sheet" hidden aria-label="Tabla de números disponibles">
+    <div id="print-pages" class="print-pages"></div>
+    <button id="close-print-sheet" class="print-close" type="button">Volver a la página</button>
+  </main>
+  <script src="rifa.js" defer></script>
+  <script src="print.js?v=20261224-8" defer></script>
+</body>
+</html>
