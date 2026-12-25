@@ -16,13 +16,17 @@ para que las escrituras al archivo JSON estén coordinadas.
 
 1. Subí esta carpeta a un repositorio propio de GitHub.
 2. En Render, elegí **New → Blueprint** y conectá ese repositorio.
-3. Revisá el Blueprint y creá el servicio `los-pomelos-rifa`. El plan Starter incluye el
+3. Revisá el Blueprint y creá el servicio `los-pomelos`. El plan Starter incluye el
    disco persistente declarado; revisá el precio vigente de Render antes de confirmar.
 4. En **Environment**, encontrá `RIFA_ADMIN_PASSWORD`, generada por el Blueprint. Guardala
    en un administrador de contraseñas; también podés reemplazarla por una contraseña larga
    y única. No la pongas en archivos del repositorio ni la compartas por el chat.
 5. Esperá a que `/healthz` responda correctamente y abrí la URL del servicio. La administración
    se encuentra en `/admin.html`.
+
+Para cambiar el subdominio de Render, renombrá el servicio existente desde su configuración
+en el Dashboard y mantené el mismo nombre en `render.yaml`. No crees un segundo servicio:
+el disco persistente de la rifa debe seguir vinculado al servicio original.
 
 Si necesitás conservar un respaldo, hacelo desde el disco persistente de Render y protegé el
 archivo: incluye nombres y teléfonos de compradores. La descarga CSV del panel también contiene

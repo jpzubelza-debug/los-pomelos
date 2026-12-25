@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: los-pomelos-rifa
+    name: los-pomelos
     runtime: python
     plan: starter
     buildCommand: echo "No hay dependencias externas."
